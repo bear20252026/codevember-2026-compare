@@ -1,0 +1,34 @@
+.demo--fractal-voids {
+    --fil-haze: #c9a6b4;
+    --fil-deep: #2c5c9a;
+    --fil-page: #1b2234;
+    --fil-page-edge: #07090f;
+    --fil-aspect: 1.5;
+    --fil-w: min(calc(100vw - 2 * var(--gap) - 24px), calc((100vh - 184px) * var(--fil-aspect)));
+    background: radial-gradient(ellipse at 50% 46%, var(--fil-page) 0%, var(--fil-page-edge) 72%);
+    transition: background 1.2s ease
+}
+
+.demo--fractal-voids .demo__stage {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    width: var(--fil-w);
+    height: calc(var(--fil-w) / var(--fil-aspect));
+    transform: translateY(-14px);
+    border-radius: 6px;
+    overflow: hidden;
+    outline: 1px solid color-mix(in srgb, var(--fil-haze) 22%, transparent);
+    outline-offset: 6px;
+    box-shadow: 0 0 0 1px #00000080, 0 30px 90px -20px color-mix(in srgb, var(--fil-deep) 55%, transparent), 0 0 160px -40px color-mix(in srgb, var(--fil-haze) 35%, transparent);
+    transition: box-shadow 1.2s ease, outline-color 1.2s ease
+}
+
+@media (max-width: 640px) {
+    .demo--fractal-voids {
+        --fil-aspect: .8;
+        --fil-w: min(calc(100vw - 20px), calc((100vh - 190px) * var(--fil-aspect)))
+    }
+}

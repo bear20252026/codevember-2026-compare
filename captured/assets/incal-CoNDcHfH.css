@@ -1,0 +1,879 @@
+html.ic-theme {
+    --ic-paper: #f4ecd8;
+    --ic-ink: #1b1820;
+    --ic-sky-top: #1f5fae;
+    --ic-sky: #4f9ad6;
+    --ic-horizon: #bfe3e6;
+    --ic-sand: #e07a48;
+    --ic-sand-ink: #ad4c13;
+    --ic-glow: #ffd84a;
+    --ic-letter: "Comic Neue", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --ic-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --ic-shadow: 3px 3px 0 var(--ic-ink)
+}
+
+html.ic-theme .demo,
+html.ic-theme .panel,
+html.ic-theme .panel-gear {
+    --ink: var(--ic-ink);
+    --ink-2: color-mix(in srgb, var(--ic-ink) 84%, transparent);
+    --ink-3: color-mix(in srgb, var(--ic-ink) 62%, transparent);
+    --pane: var(--ic-paper);
+    --pane-edge: var(--ic-ink);
+    --pane-blur: none;
+    --line: color-mix(in srgb, var(--ic-ink) 26%, transparent);
+    --well: color-mix(in srgb, var(--ic-ink) 7%, transparent);
+    --hover: color-mix(in srgb, var(--ic-ink) 10%, transparent);
+    --on: var(--ic-sky-top);
+    --on-ink: var(--ic-paper);
+    --accent: var(--ic-sand-ink);
+    --panel-accent: var(--ic-sky-top);
+    --serif: var(--ic-letter);
+    --sans: var(--ic-letter);
+    color-scheme: light
+}
+
+html.ic-theme .demo .pane {
+    border-radius: 0;
+    border: 2px solid var(--ic-ink);
+    outline: none;
+    background: var(--ic-grain), var(--ic-paper);
+    box-shadow: var(--ic-shadow)
+}
+
+html.ic-theme .demo .ctl {
+    border-radius: 0;
+    font-family: var(--ic-letter);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em
+}
+
+html.ic-theme .demo .ctl--solid {
+    box-shadow: inset 0 0 0 1.5px var(--ic-ink);
+    background: transparent
+}
+
+html.ic-theme .demo .ctl.is-on {
+    color: var(--ic-paper);
+    background: var(--ic-sky-top)
+}
+
+html.ic-theme .demo .ctl.is-held,
+html.ic-theme .demo .ctl--solid.is-held {
+    color: var(--ic-ink);
+    background: var(--ic-glow);
+    box-shadow: inset 0 0 0 1.5px var(--ic-ink)
+}
+
+html.ic-theme .demo .ctl--tour:not(.is-held) {
+    color: var(--ic-ink);
+    font-weight: 700;
+    background: var(--ic-glow);
+    box-shadow: inset 0 0 0 1.5px var(--ic-ink), 2px 2px 0 var(--ic-ink)
+}
+
+html.ic-theme .demo .ctl--tour:not(.is-held):hover {
+    background: color-mix(in srgb, var(--ic-glow) 80%, white)
+}
+
+html.ic-theme .demo .ctl--tour.is-held {
+    color: var(--ic-paper);
+    background: var(--ic-ink)
+}
+
+html.ic-theme .demo .demo__name {
+    font-family: var(--ic-letter);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em
+}
+
+html.ic-theme .demo .demo__day {
+    color: var(--ic-sand-ink);
+    font-weight: 700
+}
+
+@media (hover: hover) {
+    html.ic-theme .demo [data-tip]:after {
+        border-radius: 0;
+        border: 1.5px solid var(--ic-ink);
+        background: var(--ic-glow);
+        color: var(--ic-ink);
+        font-family: var(--ic-letter);
+        font-weight: 700;
+        box-shadow: 2px 2px 0 var(--ic-ink)
+    }
+}
+
+html.ic-theme .demo .coach__more h3 {
+    font-family: var(--ic-letter);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ic-sand-ink)
+}
+
+html.ic-theme .demo .coach__more h4 {
+    font-family: var(--ic-letter);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase
+}
+
+html.ic-theme .demo .coach__more p {
+    font-family: var(--ic-letter);
+    font-size: 14px
+}
+
+html.ic-theme .demo .coach__foot {
+    font-family: var(--ic-letter);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ic-ink)
+}
+
+html.ic-theme .demo .coach kbd {
+    border-radius: 0;
+    border: 1.5px solid var(--ic-ink);
+    background: var(--ic-paper);
+    box-shadow: 1px 1px 0 var(--ic-ink);
+    color: var(--ic-ink)
+}
+
+html.ic-theme .demo .coach__more a {
+    color: var(--ic-sky-top)
+}
+
+html.ic-theme .demo .status {
+    font-family: var(--ic-letter);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--ic-ink);
+    background: var(--ic-glow)
+}
+
+html.ic-theme .panel,
+html.ic-theme .panel-gear {
+    --p-bg: var(--ic-paper);
+    --p-bg-wide: var(--p-bg);
+    --p-solid: var(--ic-paper);
+    --p-edge: var(--ic-ink);
+    --p-blur: none;
+    --p-shadow: var(--ic-shadow);
+    --p-gear-bg: var(--ic-paper);
+    --p-text: var(--ic-ink);
+    --p-text-2: color-mix(in srgb, var(--ic-ink) 78%, transparent);
+    --p-text-3: color-mix(in srgb, var(--ic-ink) 55%, transparent);
+    --p-hi: var(--ic-ink);
+    --p-heading: color-mix(in srgb, var(--ic-ink) 72%, transparent);
+    --p-heading-open: var(--ic-ink);
+    --p-accent: var(--ic-sky-top);
+    --p-accent-ink: var(--ic-sky-top);
+    --p-knob: var(--ic-sky-top);
+    --p-star: var(--ic-sand-ink);
+    --p-warn: var(--ic-sand-ink);
+    --p-inset: color-mix(in srgb, var(--ic-ink) 6%, transparent);
+    --p-r-lg: 0;
+    --p-r-md: 0;
+    --p-r-sm: 0;
+    --tp-container-background-color-hover: color-mix(in srgb, var(--ic-ink) 4%, transparent);
+    --tp-monitor-background-color: color-mix(in srgb, var(--ic-ink) 6%, transparent)
+}
+
+html.ic-theme .panel .panel__sheet,
+html.ic-theme .panel[data-state] .panel__sheet {
+    border-radius: 0;
+    border: 2px solid var(--ic-ink);
+    outline: none;
+    background: var(--ic-grain), var(--p-bg);
+    box-shadow: var(--p-shadow)
+}
+
+html.ic-theme :is(.panel, .panel-gear) :is(.panel__search, .panel__search kbd, .panel__icon, .panel__tabs, .panel__tab, .panel__views, .panel__view, .panel__chip, .panel__action, .panel__fps, .panel-side__pick, .tp-fldv_b) {
+    border-radius: 0
+}
+
+html.ic-theme .panel {
+    --tp-blade-border-radius: 0
+}
+
+html.ic-theme .panel__tab {
+    font-family: var(--ic-letter);
+    font-weight: 700;
+    text-transform: uppercase
+}
+
+html.ic-theme .panel__tab[aria-selected=true],
+html.ic-theme .panel__view[aria-checked=true] {
+    color: var(--ic-paper) !important;
+    background: var(--ic-sky-top)
+}
+
+html.ic-theme .panel-gear {
+    border-radius: 0;
+    border: 2px solid var(--ic-ink);
+    outline: none;
+    background: var(--ic-grain), var(--ic-paper);
+    box-shadow: var(--p-shadow);
+    color: var(--ic-ink)
+}
+
+html.ic-theme .panel__tab.has-changes:after,
+html.ic-theme .panel__dot {
+    background: var(--ic-sand-ink)
+}
+
+.ic-print {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none
+}
+
+.ic-caption {
+    position: absolute;
+    right: max(18px, 3vw);
+    bottom: max(84px, 9vh);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-width: min(340px, 70vw);
+    padding: 9px 14px 10px;
+    background: var(--ic-glow);
+    color: var(--ic-ink);
+    border: 2px solid var(--ic-ink);
+    box-shadow: var(--ic-shadow);
+    font-family: var(--ic-letter);
+    text-transform: uppercase;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px) rotate(-.6deg);
+    transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s
+}
+
+.ic-caption.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: rotate(-.6deg);
+    transition-delay: 0s
+}
+
+.ic-caption__series {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    opacity: .75
+}
+
+.ic-caption__title {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: .02em
+}
+
+.ic-caption__note {
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: .03em
+}
+
+.ic-frame {
+    position: absolute;
+    left: max(20px, 3vw);
+    bottom: max(92px, 11vh);
+    padding: 3px 8px 4px;
+    border: 1.5px solid var(--ic-ink);
+    background: var(--ic-paper);
+    color: var(--ic-ink);
+    font-family: var(--ic-letter);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0 var(--ic-ink)
+}
+
+.ic-step {
+    position: absolute;
+    left: 50%;
+    top: min(calc(50% + var(--ic-panel, .8) * 50%), calc(100% - 112px));
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 15px 8px 11px;
+    background: var(--ic-glow);
+    color: var(--ic-ink);
+    border: 2px solid var(--ic-ink);
+    box-shadow: var(--ic-shadow);
+    font-family: var(--ic-letter);
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, calc(-50% + 6px)) rotate(.8deg);
+    transition: opacity .45s ease, transform .45s ease, background-color .2s ease, visibility 0s linear .45s
+}
+
+.ic-step.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) rotate(.8deg);
+    transition-delay: .6s, .6s, 0s, 0s;
+    animation: ic-nudge 7s ease-in-out 2s infinite
+}
+
+.ic-step svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.ic-step__words {
+    display: flex;
+    flex-direction: column;
+    gap: 1px
+}
+
+.ic-step__title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1.05
+}
+
+.ic-step__note {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    opacity: .7
+}
+
+.ic-step:hover,
+.ic-step:focus-visible,
+html.ic-doorway .ic-step.is-shown {
+    background: var(--ic-paper);
+    animation: none;
+    transform: translate(-50%, calc(-50% - 3px)) rotate(-.6deg) scale(1.05);
+    transition-delay: 0s
+}
+
+@keyframes ic-nudge {
+
+    0%,
+    86%,
+    to {
+        transform: translate(-50%, -50%) rotate(.8deg)
+    }
+
+    90% {
+        transform: translate(-50%, calc(-50% - 5px)) rotate(-1deg)
+    }
+
+    94% {
+        transform: translate(-50%, -50%) rotate(1.4deg)
+    }
+}
+
+html.ic-doorway .demo__stage canvas,
+html.ic-tile-door .demo__stage canvas {
+    cursor: zoom-in
+}
+
+.ic-enter {
+    position: absolute;
+    left: var(--ic-at-x, 50%);
+    top: var(--ic-at-y, 50%);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 13px 7px 10px;
+    background: var(--ic-paper);
+    color: var(--ic-ink);
+    border: 2px solid var(--ic-ink);
+    box-shadow: var(--ic-shadow);
+    font-family: var(--ic-letter);
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(var(--ic-at-dx, 18px), var(--ic-at-dy, 22px)) rotate(-.6deg);
+    transition: opacity .2s ease, visibility 0s linear .2s
+}
+
+.ic-enter.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s
+}
+
+.ic-enter svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.ic-caption.ic-inside {
+    right: auto;
+    bottom: auto;
+    left: max(18px, 3vw);
+    top: 64px;
+    max-width: min(360px, 80vw);
+    transform: translateY(-6px) rotate(.5deg)
+}
+
+.ic-caption.ic-inside.is-shown {
+    transform: rotate(.5deg)
+}
+
+.ic-tour.is-words {
+    cursor: default
+}
+
+.ic-tour.is-words.is-shown {
+    pointer-events: none;
+    animation: none
+}
+
+.ic-tour svg .fill {
+    fill: currentColor;
+    stroke: none
+}
+
+html.ic-theme .pick__card {
+    border: 2px solid var(--ic-ink);
+    border-radius: 0;
+    background: var(--ic-grain), var(--ic-paper);
+    box-shadow: var(--ic-shadow);
+    color: var(--ic-ink);
+    transform: translate(calc(-50% + var(--shift, 0px))) rotate(-.4deg);
+    animation-name: ic-pick-in
+}
+
+@keyframes ic-pick-in {
+    0% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--shift, 0px))) translateY(6px) rotate(-.4deg)
+    }
+}
+
+html.ic-theme .pick__head {
+    font-family: var(--ic-letter);
+    font-weight: 700;
+    opacity: 1
+}
+
+html.ic-theme .pick__aside {
+    font-family: inherit;
+    font-weight: 400;
+    opacity: .6
+}
+
+html.ic-theme .pick__item {
+    border-radius: 0;
+    color: var(--ic-ink);
+    font-family: var(--ic-letter);
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase
+}
+
+html.ic-theme .pick__item svg {
+    stroke: var(--ic-ink)
+}
+
+html.ic-theme .pick__item:hover,
+html.ic-theme .pick__item:focus-visible {
+    color: var(--ic-ink);
+    background: color-mix(in srgb, var(--ic-ink) 9%, transparent)
+}
+
+html.ic-theme .pick__item.is-on {
+    color: var(--ic-paper);
+    background: var(--ic-sky-top)
+}
+
+html.ic-theme .pick__item.is-on svg {
+    stroke: var(--ic-paper)
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.ic-theme .pick__card {
+        animation: none
+    }
+}
+
+@media (max-width: 640px) {
+    .ic-caption {
+        bottom: 76px;
+        padding: 7px 11px 8px
+    }
+
+    .ic-caption__title {
+        font-size: 16px
+    }
+
+    .ic-frame {
+        display: none
+    }
+
+    .ic-step {
+        top: 86px
+    }
+}
+
+html.ic-theme body,
+html.ic-theme .demo {
+    background: var(--ic-grain), var(--ic-paper)
+}
+
+html.ic-theme .demo .demo__stage {
+    transition: opacity 1.2s ease
+}
+
+html.ic-theme:not(.ic-ready) .demo .demo__stage {
+    opacity: 0
+}
+
+.ic-cover {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: var(--ic-grain), var(--ic-paper);
+    pointer-events: none;
+    transition: opacity 1.2s ease, visibility 0s linear 1.2s
+}
+
+.ic-cover.is-gone {
+    opacity: 0;
+    visibility: hidden
+}
+
+.ic-cover__panel {
+    position: absolute;
+    inset: max(14px, 2.2vmin);
+    border: 4px solid var(--ic-ink);
+    overflow: hidden;
+    background: var(--ic-horizon)
+}
+
+.ic-cover__view {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    stroke: var(--ic-ink);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+    stroke-linecap: round
+}
+
+.ic-stop--top {
+    stop-color: var(--ic-sky-top)
+}
+
+.ic-stop--sky {
+    stop-color: var(--ic-sky)
+}
+
+.ic-stop--horizon {
+    stop-color: var(--ic-horizon)
+}
+
+.ic-cover__sky {
+    fill: url(#ic-cover-sky);
+    stroke: none
+}
+
+.ic-hatch {
+    stroke: var(--ic-ink);
+    stroke-width: 1.2;
+    opacity: .55
+}
+
+.ic-hatch-fill {
+    fill: url(#ic-cover-hatch)
+}
+
+.ic-cover__view .ic-none {
+    stroke: none
+}
+
+.ic-f-cloud {
+    fill: var(--ic-cloud)
+}
+
+.ic-f-cloud-shade {
+    fill: var(--ic-cloud-shade)
+}
+
+.ic-f-moon {
+    fill: var(--ic-moon)
+}
+
+.ic-f-moon-shade {
+    fill: var(--ic-moon-shade)
+}
+
+.ic-f-mesa {
+    fill: var(--ic-mesa)
+}
+
+.ic-f-mesa-shade {
+    fill: var(--ic-mesa-shade)
+}
+
+.ic-f-range {
+    fill: color-mix(in srgb, var(--ic-mesa) 45%, var(--ic-haze));
+    stroke-width: 1.6
+}
+
+.ic-f-sand {
+    fill: var(--ic-sand)
+}
+
+.ic-f-sand-light {
+    fill: color-mix(in srgb, var(--ic-sand-warm) 74%, var(--ic-paper))
+}
+
+.ic-f-sand-shade {
+    fill: var(--ic-sand-shade)
+}
+
+.ic-f-pebble {
+    fill: var(--ic-rock);
+    stroke-width: 1.5
+}
+
+.ic-f-pebble-shade {
+    fill: var(--ic-rock-shade)
+}
+
+.ic-f-dome {
+    fill: var(--ic-dome)
+}
+
+.ic-f-dome-shade {
+    fill: var(--ic-dome-shade)
+}
+
+.ic-f-crystal {
+    fill: var(--ic-crystal);
+    stroke: none
+}
+
+.ic-f-crystal-shade {
+    fill: var(--ic-crystal-shade)
+}
+
+.ic-f-bone {
+    fill: var(--ic-bone)
+}
+
+.ic-f-bone-shade {
+    fill: var(--ic-bone-shade)
+}
+
+.ic-f-cloak {
+    fill: var(--ic-cloak)
+}
+
+.ic-f-cloak-shade {
+    fill: var(--ic-cloak-shade)
+}
+
+.ic-f-craft {
+    fill: var(--ic-craft)
+}
+
+.ic-f-craft-shade {
+    fill: var(--ic-craft-shade)
+}
+
+.ic-f-glass {
+    fill: var(--ic-glass)
+}
+
+.ic-f-glow {
+    fill: var(--ic-glow)
+}
+
+.ic-f-ink {
+    fill: var(--ic-ink);
+    stroke: none
+}
+
+.ic-pen {
+    fill: none;
+    stroke: var(--ic-ink);
+    stroke-width: 1.7
+}
+
+.ic-pen--fine {
+    stroke-width: 1.1;
+    opacity: .82
+}
+
+.ic-pen--bold {
+    stroke-width: 2.6
+}
+
+.ic-pen--tone {
+    stroke: var(--ic-mesa-shade);
+    stroke-width: 1.5
+}
+
+.ic-air {
+    fill: none;
+    stroke: var(--ic-sky-top);
+    stroke-width: 1.4;
+    opacity: .5
+}
+
+.ic-dots {
+    fill: none;
+    stroke: var(--ic-stipple)
+}
+
+.ic-dots--sky {
+    stroke: var(--ic-sky-top);
+    stroke-width: 2.3;
+    opacity: .6
+}
+
+.ic-dots--0 {
+    stroke-width: 2
+}
+
+.ic-dots--1 {
+    stroke-width: 3
+}
+
+.ic-dots--2 {
+    stroke-width: 4.2
+}
+
+.ic-c-outline {
+    fill: none;
+    stroke-width: 4.4
+}
+
+.ic-ring {
+    fill: none;
+    stroke: var(--ic-moon);
+    stroke-width: 26;
+    stroke-linecap: butt
+}
+
+.ic-ring--edge {
+    stroke: var(--ic-ink);
+    stroke-width: 30
+}
+
+.ic-ring--gap {
+    stroke: var(--ic-moon-shade);
+    stroke-width: 4
+}
+
+.ic-band {
+    fill: none;
+    stroke: var(--ic-moon-shade);
+    opacity: .5
+}
+
+.ic-rib {
+    fill: none;
+    stroke: var(--ic-bone);
+    stroke-width: 7
+}
+
+.ic-rib--edge {
+    stroke: var(--ic-ink);
+    stroke-width: 11
+}
+
+.ic-staff {
+    fill: none;
+    stroke-width: 4
+}
+
+.ic-glint {
+    fill: none;
+    stroke: var(--ic-glint, #fff);
+    stroke-width: 2.4
+}
+
+.ic-cover__lamp {
+    animation: ic-lamp 2.4s ease-in-out infinite
+}
+
+@keyframes ic-lamp {
+    50% {
+        opacity: .45
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ic-cover__lamp {
+        animation: none
+    }
+}
+
+.ic-cover__title {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 28px 15px;
+    transform: translate(-50%, -50%) rotate(-1deg);
+    border: 3px solid var(--ic-ink);
+    background: var(--ic-glow);
+    color: var(--ic-ink);
+    box-shadow: 5px 5px 0 var(--ic-ink);
+    font-family: var(--ic-letter);
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap
+}
+
+.ic-cover__series {
+    font-size: clamp(26px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .04em
+}
+
+.ic-cover__name {
+    font-size: clamp(12px, 1.3vw, 16px);
+    font-weight: 700;
+    letter-spacing: .22em
+}

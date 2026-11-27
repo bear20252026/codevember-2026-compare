@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#9fc5e8" />
+    <title>Cloud flight · Codevember · readable edition</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 24l24-14-10 18-2-8-12-4z' fill='%23fffaf2'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CRJ_mA1r.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSlm5G40.css">
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="scene" aria-label="A paper plane flying over a sea of clouds, through rings" aria-describedby="flight-help-summary"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+    </main>
+
+    <header class="topbar">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand">CODEVEMBER</span>
+      <span class="day">DAY 14</span>
+      <h1>Cloud flight</h1>
+      <span class="top-nav" aria-label="Adjacent days">
+        <a id="top-prev" href="https://karimbeyrouti.github.io/codevember/26/13/" target="_blank" rel="noreferrer" aria-label="The day before" title="The day before · Day 13">‹</a>
+        <a id="top-next" href="https://karimbeyrouti.github.io/codevember/26/15/" target="_blank" rel="noreferrer" aria-label="The next day" title="The next day · Day 15">›</a>
+      </span>
+    </header>
+
+    <div class="hud" id="hud" aria-live="polite">
+      <span class="hud-number" id="hud-number">0</span>
+      <span class="hud-copy">
+        <span class="hud-unit" id="hud-unit">RINGS</span>
+        <span class="hud-run" id="hud-run" aria-hidden="true"><i></i><i></i><i></i></span>
+      </span>
+    </div>
+
+    <div class="status" id="status" role="status" aria-live="polite" aria-busy="true">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="status-text">Raising the clouds</span>
+    </div>
+
+    <div class="topright">
+      <button class="round" id="help-open" type="button" aria-label="Help" title="Controls">?</button>
+      <button class="round" id="fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">
+        <span class="fullscreen-glyph" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="flight-marker" id="marker" aria-hidden="true">
+      <svg viewBox="0 0 28 28">
+        <circle cx="14" cy="14" r="9" class="marker-ring"></circle>
+        <path d="M22 14l-5-4v8z" class="marker-arrow"></path>
+      </svg>
+      <span id="marker-distance">…</span>
+    </div>
+
+    <div class="help" id="help" hidden>
+      <article class="help-card" id="flight-help-summary">
+        <button class="help-close" id="help-close" type="button" aria-label="Close help">×</button>
+        <span class="eyebrow">CONTROLS</span>
+        <h2>Cloud flight</h2>
+        <p>A paper plane over a sea of cloud. Steer it through the rings for a boost; three rings in a row and the day moves on.</p>
+        <dl>
+          <dt>Drag</dt><dd>Steer</dd>
+          <dt>← → ↑ ↓ / WASD</dt><dd>Steer</dd>
+          <dt>Ring</dt><dd>Thread it for a boost</dd>
+          <dt>Space</dt><dd>Pause</dd>
+          <dt>Esc</dd><dd>Close this</dd>
+        </dl>
+        <p class="help-foot">Readable reconstruction of Karim Beyrouti's Codevember Day 14.</p>
+      </article>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <footer class="flight-dock" id="flight-dock">
+      <span class="stat"><small>Height</small><b id="height">…</b></span>
+      <span class="stat"><small>Speed</small><b id="speed">…</b></span>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <div class="time-switch" id="time-switch" role="group" aria-label="Time of day">
+        <button class="time-step" data-time="0" type="button"><i></i>Day</button>
+        <button class="time-step" data-time="1" type="button"><i></i>Dusk</button>
+        <button class="time-step" data-time="2" type="button"><i></i>Night</button>
+        <button class="time-step" data-time="3" type="button"><i></i>Dawn</button>
+      </div>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="pause-btn" id="pause" type="button" aria-label="Pause" title="Pause · Space">
+        <span class="pause-icon" aria-hidden="true"></span><span id="pause-label">Pause</span>
+      </button>
+    </footer>
+
+  </body>
+</html>

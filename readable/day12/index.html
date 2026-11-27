@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0910" />
+    <title>Voxel valley · Codevember · readable edition</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 24h24v4H4z' fill='%236aa944'/%3E%3Cpath d='M8 12h4v12H8zm8-6h4v18h-4zm8 8h4v10h-4z' fill='%233b7d2c'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-D98lc_d4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bvg7bgpD.css">
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="scene" aria-label="A square diorama of a forested river valley built from voxels"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+    </main>
+
+    <header class="topbar">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand">CODEVEMBER</span>
+      <span class="day">DAY 12</span>
+      <h1>Voxel valley</h1>
+    </header>
+
+    <div class="topright">
+      <button class="round" id="help-open" type="button" aria-label="Help" title="Controls">?</button>
+      <button class="round" id="fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">
+        <span class="fullscreen-glyph" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="coach" id="coach">
+      <div class="coach-row">
+        <span><b>Turn</b><small>drag</small></span>
+        <span><b>Come closer</b><small>scroll</small></span>
+        <span><b>Another place</b><small>← →</small></span>
+      </div>
+      <div class="coach-foot">A square of the big planet, built in voxels</div>
+    </div>
+
+    <section class="info" id="info" aria-live="polite">
+      <div class="info-main">
+        <div class="info-title-row">
+          <h2 id="info-name">Serpent Valley</h2>
+          <span class="dot" id="info-dot" style="background:#86c995"></span>
+          <span class="epithet" id="info-epithet">18.2° S · 42.6° W</span>
+        </div>
+        <p class="about" id="info-about"></p>
+      </div>
+      <div class="facts" id="facts"></div>
+      <button class="info-toggle" id="info-toggle" type="button" aria-label="Fold the place card" title="Fold">⌄</button>
+
+      <div class="dock">
+        <div class="dock-main">
+          <button class="chip-step" id="prev" type="button" aria-label="The place before" title="The place before · ←">‹</button>
+          <button class="picker" id="picker" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="chip-dot" id="picker-dot" style="background:#86c995"></span>
+            <span class="picker-name" id="picker-name">Serpent Valley</span>
+            <span class="picker-count" id="picker-count">1/7</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <button class="chip-step" id="next" type="button" aria-label="The next place" title="The next place · →">›</button>
+        </div>
+
+        <div class="dock-tools">
+          <button class="tool" id="clouds-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="tool-label">Clouds</span>
+            <span id="clouds-value">Fair</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <button class="tool" id="time-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="tool-label">Time of day</span>
+            <span id="time-value">Day</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <button class="pause" id="pause" type="button" aria-pressed="false" title="Pause the clouds and the turn">
+            <span class="pause-icon" id="pause-icon">Ⅱ</span>
+            <span id="pause-label">Pause</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="menu" id="places-menu" role="listbox" aria-label="Places" hidden></div>
+    <div class="menu menu-small" id="clouds-menu" role="listbox" aria-label="Cloud cover" hidden></div>
+    <div class="menu menu-small" id="time-menu" role="listbox" aria-label="Time of day" hidden></div>
+
+    <div class="loading" id="loading" role="status" aria-label="Building the valley">
+      <span class="spinner"></span>
+      <span id="loading-text">Building Serpent Valley</span>
+    </div>
+
+    <div class="help" id="help" hidden>
+      <article class="help-card">
+        <button class="help-close" id="help-close" type="button" aria-label="Close help">×</button>
+        <span class="eyebrow">CONTROLS</span>
+        <h2>Voxel valley</h2>
+        <p>A square cut from the big planet, built block by block. Its river glows through the forest, and its clouds drift over in blocks.</p>
+        <dl>
+          <dt>Drag</dt><dd>Turn the diorama</dd>
+          <dt>Scroll</dt><dd>Come closer</dd>
+          <dt>← / →</dt><dd>Another place</dd>
+          <dt>1–7</dt><dd>Pick a place</dd>
+          <dt>Space</dt><dd>Pause the clouds and the turn</dd>
+          <dt>Esc</dt><dd>Put the menus away</dd>
+        </dl>
+        <p class="help-foot">Readable reconstruction of Karim Beyrouti's Codevember Day 12.</p>
+      </article>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+  </body>
+</html>

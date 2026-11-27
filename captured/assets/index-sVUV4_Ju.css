@@ -1,0 +1,207 @@
+.ladder {
+    --rung: clamp(24px, calc((100dvh - 240px) / 9), 40px);
+    --hit: 62px;
+    --rungs: 26px;
+    --ink-line: rgb(238 232 220 / .5);
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    right: max(var(--gap), env(safe-area-inset-right));
+    width: 220px;
+    height: calc(var(--rung) * 9);
+    transform: translateY(-50%);
+    overflow: hidden;
+    pointer-events: none;
+    touch-action: none;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+    color: var(--ink);
+    text-shadow: 0 0 6px rgb(0 0 0 / .85);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 74%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 26%, #000 74%, transparent);
+    opacity: 0;
+    transition: opacity .5s var(--ease)
+}
+
+.ladder.is-shown {
+    opacity: .6
+}
+
+.ladder.is-shown:hover,
+.ladder.is-going {
+    opacity: 1
+}
+
+.ladder__tape {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateY(calc(var(--at, 0) * var(--rung)));
+    will-change: transform
+}
+
+.ladder__floor {
+    position: absolute;
+    right: 0;
+    top: calc(50% - (var(--k) + 1) * var(--rung));
+    width: var(--hit);
+    height: var(--rung);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background .25s var(--ease)
+}
+
+.ladder__floor:hover,
+.ladder__floor:focus-visible {
+    outline: none;
+    background: linear-gradient(to left, rgb(255 255 255 / .07), transparent)
+}
+
+.ladder__rung {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 9px;
+    height: 1px;
+    background: var(--ink-line);
+    transition: width .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease)
+}
+
+.ladder__floor.is-first .ladder__rung {
+    width: 17px;
+    background: #eee8dcb8
+}
+
+.ladder__floor:hover .ladder__rung {
+    width: var(--rungs);
+    background: var(--ink)
+}
+
+.ladder__num,
+.ladder__name {
+    position: absolute;
+    bottom: 3px;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity .3s var(--ease), color .3s var(--ease)
+}
+
+.ladder__num {
+    right: calc(var(--rungs) + 6px);
+    opacity: 0
+}
+
+.ladder__name {
+    right: calc(var(--rungs) + 30px);
+    opacity: 0;
+    color: #eee8dcb3;
+    font-style: italic;
+    letter-spacing: .02em
+}
+
+.ladder__floor.is-first .ladder__num {
+    opacity: .6
+}
+
+.ladder__floor.is-here .ladder__num,
+.ladder__floor:hover .ladder__num,
+.ladder__floor:hover .ladder__name {
+    opacity: 1
+}
+
+.ladder__floor.is-bound .ladder__rung {
+    width: var(--rungs);
+    background: var(--accent);
+    box-shadow: 0 0 8px 1px color-mix(in srgb, var(--accent) 60%, transparent);
+    animation: ladder-bound 1.4s ease-in-out infinite
+}
+
+.ladder__floor.is-bound .ladder__num,
+.ladder__floor.is-bound .ladder__name {
+    opacity: 1;
+    color: var(--accent)
+}
+
+@keyframes ladder-bound {
+    50% {
+        opacity: .55
+    }
+}
+
+.ladder__floor--hall:before,
+.ladder__floor--dome:before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--ink-line)
+}
+
+.ladder__floor--dome:before {
+    top: 30%
+}
+
+.ladder__floor--hall:before {
+    bottom: 0
+}
+
+.ladder__floor--lens:after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border: 1px solid var(--ink-line);
+    border-radius: 50%
+}
+
+.ladder__mark {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: calc(var(--rungs) + 6px);
+    height: 1.5px;
+    margin-top: -.75px;
+    background: linear-gradient(to left, var(--accent), transparent);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 45%, transparent);
+    pointer-events: none
+}
+
+.ladder__mark:after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 50%;
+    background: var(--accent)
+}
+
+@media (max-width: 640px) {
+    .ladder {
+        --hit: 48px;
+        --rungs: 20px;
+        font-size: 10px
+    }
+
+    .ladder__name {
+        right: calc(var(--rungs) + 24px)
+    }
+}

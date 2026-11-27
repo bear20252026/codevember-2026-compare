@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#294b20" />
+    <title>Kitten in the grass · Codevember · readable edition</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 24c0-8 1-13 5-15 2 2 2 6 2 9 0-3 0-7 2-9 4 2 5 7 5 15z' fill='%23d9bb91'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-A-tFgNPB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DJvX7doj.css">
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="scene" aria-label="A kitten walking through long grass with a butterfly" aria-describedby="kitten-help-summary"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+    </main>
+
+    <header class="topbar">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand">CODEVEMBER</span>
+      <span class="day">DAY 15</span>
+      <h1>Kitten in the grass</h1>
+      <span class="top-nav" aria-label="Adjacent days">
+        <a id="top-prev" href="https://karimbeyrouti.github.io/codevember/26/14/" target="_blank" rel="noreferrer" aria-label="The day before" title="The day before · Day 14">‹</a>
+        <a id="top-next" href="https://karimbeyrouti.github.io/codevember/26/16/" target="_blank" rel="noreferrer" aria-label="The next day" title="The next day · Day 16">›</a>
+      </span>
+    </header>
+
+    <div class="status" id="status" role="status" aria-live="polite" aria-busy="true">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="status-text">Growing the grass</span>
+    </div>
+
+    <div class="topright">
+      <button class="round" id="help-open" type="button" aria-label="Help" title="Controls">?</button>
+      <button class="round" id="fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">
+        <span class="fullscreen-glyph" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="hint" id="hint" aria-hidden="true">Click to call the butterfly</div>
+
+    <div class="help" id="help" hidden>
+      <article class="help-card" id="kitten-help-summary">
+        <button class="help-close" id="help-close" type="button" aria-label="Close help">×</button>
+        <span class="eyebrow">CONTROLS</span>
+        <h2>Kitten in the grass</h2>
+        <p>A kitten coming through long grass, with the sun behind it and the trees gone soft. Call the butterfly, then let it pounce.</p>
+        <dl>
+          <dt>Click / tap</dt><dd>Call the butterfly, then pounce</dd>
+          <dt>Space</dt><dd>Same, from the keyboard</dd>
+          <dt>Move</dt><dd>Lead it about</dd>
+          <dt>The lens</dt><dd>Choose f/1.4 to f/8</dd>
+          <dt>Esc</dt><dd>Close this</dd>
+        </dl>
+        <p class="help-foot">Readable reconstruction of Karim Beyrouti's Codevember Day 15.</p>
+      </article>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <footer class="lens-dock" id="lens-dock">
+      <span class="dock-label">The lens</span>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <span class="lens-caption">Aperture</span>
+      <div class="lens-options" id="lens-options" role="group" aria-label="Lens aperture">
+        <button class="lens-step" data-lens="0" type="button"><i></i>f/1.4</button>
+        <button class="lens-step" data-lens="1" type="button"><i></i>f/2</button>
+        <button class="lens-step" data-lens="2" type="button"><i></i>f/4</button>
+        <button class="lens-step" data-lens="3" type="button"><i></i>f/8</button>
+      </div>
+    </footer>
+
+  </body>
+</html>

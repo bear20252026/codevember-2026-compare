@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090e" />
+    <title>Glass worlds · Codevember · readable edition</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='15' r='11' fill='%23ff6a24'/%3E%3Ccircle cx='16' cy='15' r='11' fill='none' stroke='%23ffb09a' stroke-width='2'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CsE6LFL_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C-vMRRST.css">
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="scene" aria-label="A glass sphere filled with liquid; its crust and smoke turn while the liquid stays level"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+    </main>
+
+    <header class="topbar">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand">CODEVEMBER</span>
+      <span class="day">DAY 13</span>
+      <h1>Glass worlds</h1>
+      <span class="top-nav">
+        <button id="top-prev" type="button" aria-label="The world before" title="The world before · ←">‹</button>
+        <button id="top-next" type="button" aria-label="The next world" title="The next world · →">›</button>
+      </span>
+    </header>
+
+    <div class="status" id="status" role="status" aria-live="polite" aria-busy="true">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="status-text">Raising the glass’s mountains</span>
+    </div>
+
+    <div class="topright">
+      <button class="round" id="help-open" type="button" aria-label="Help" title="Controls">?</button>
+      <button class="round" id="fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">
+        <span class="fullscreen-glyph" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="coach" id="coach">
+      <div class="coach-row">
+        <span><i class="coach-glyph" aria-hidden="true">✥</i><b>Turn the glass</b><small>drag</small></span>
+        <span><i class="coach-glyph" aria-hidden="true">⌾</i><b>Come closer</b><small>scroll</small></span>
+        <span><i class="coach-glyph coach-wide" aria-hidden="true">← →</i><b>Another world</b><small>← →</small></span>
+        <span><i class="coach-glyph" aria-hidden="true">≈</i><b>Shake</b><small>space</small></span>
+        <span><i class="coach-glyph" aria-hidden="true">↻</i><b>Turn it over</b><small>f</small></span>
+        <span><i class="coach-glyph" aria-hidden="true">◎</i><b>Any world</b><small>r</small></span>
+      </div>
+      <div class="coach-foot">Turn it and the liquid stays level</div>
+    </div>
+
+    <section class="info" id="info" aria-live="polite">
+      <div class="info-main">
+        <div class="info-title-row">
+          <h2 id="info-name">Merel</h2>
+          <span class="dot" id="info-dot" style="background:#ff6a24"></span>
+          <span class="epithet" id="info-epithet">Frosted glass · molten · ember smoke</span>
+        </div>
+        <p class="about" id="info-about"></p>
+      </div>
+      <div class="facts" id="facts"></div>
+      <button class="info-toggle" id="info-toggle" type="button" aria-label="Fold the glass card" title="Fold">⌄</button>
+
+      <div class="dock">
+        <div class="dock-main">
+          <button class="chip-step" id="prev" type="button" aria-label="The world before" title="The world before · ←" disabled>‹</button>
+          <span class="dock-count"><span class="chip-dot" id="dock-dot" style="background:#ff6a24"></span><span id="dock-count">No. 0</span></span>
+          <button class="chip-step" id="next" type="button" aria-label="The next world" title="The next world · →">›</button>
+        </div>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <div class="dock-actions">
+          <button class="dock-btn" id="shake" type="button" title="Shake · Space">
+            <span class="dock-icon" aria-hidden="true">≈</span><span>Shake</span>
+          </button>
+          <button class="dock-btn" id="turn" type="button" title="Turn it over · F">
+            <span class="dock-icon" aria-hidden="true">↻</span><span>Turn over</span>
+          </button>
+          <button class="dock-btn" id="any" type="button" title="Any world · R">
+            <span class="dock-icon" aria-hidden="true">◎</span><span>Any</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="help" id="help" hidden>
+      <article class="help-card">
+        <button class="help-close" id="help-close" type="button" aria-label="Close help">×</button>
+        <span class="eyebrow">CONTROLS</span>
+        <h2>Glass worlds</h2>
+        <p>A glass sphere part filled with liquid, its mountains on the crust. Turn it, and the liquid stays level.</p>
+        <dl>
+          <dt>Drag</dt><dd>Turn the glass</dd>
+          <dt>Scroll</dt><dd>Come closer</dd>
+          <dt>← / →</dt><dd>Another world</dd>
+          <dt>Space</dt><dd>Shake</dd>
+          <dt>F</dt><dd>Turn it over</dd>
+          <dt>R</dt><dd>Any world</dd>
+          <dt>Esc</dt><dd>Close this</dd>
+        </dl>
+        <p class="help-foot">Readable reconstruction of Karim Beyrouti's Codevember Day 13.</p>
+      </article>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+  </body>
+</html>

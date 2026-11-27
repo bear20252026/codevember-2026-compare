@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="darkreader-lock" />
+    <meta name="description" content="A Patch of Mœbius — a readable reconstruction of Karim Beyrouti's Codevember 2026 homesteader." />
+    <title>A Patch of Mœbius · readable edition</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e07a48'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23f4ecd8'/%3E%3Cpath d='M4 24c5-4 9-4 14-1s8 2 10 1' stroke='%232fb6c8' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-qkZK5xjK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-h1SiQ1dM.css">
+  </head>
+  <body>
+    <div id="stage"></div>
+
+    <header class="mb-head">
+      <p class="mb-series">Codevember 2026 · Day 25</p>
+      <h1>A Patch of Mœbius</h1>
+      <p class="mb-sub">A land after Mœbius · 可读复原版</p>
+    </header>
+
+    <nav class="mb-tools pane" id="tools" aria-label="What to put down">
+      <p class="mb-tools__lead">A land to settle</p>
+      <div id="tool-groups"></div>
+      <div class="mb-tools__foot">
+        <span>V / Q move</span><span>B / U view</span><span>M measure</span><span>P photo</span><span>[ ] brush</span>
+      </div>
+    </nav>
+
+    <aside class="mb-brush pane" id="brush" hidden>
+      <p class="mb-brush__title" id="brush-title">Brush</p>
+      <label class="mb-field" id="style-field">
+        <span>Where they're built</span>
+        <select id="site-style"></select>
+      </label>
+      <label class="mb-field" id="kit-field">
+        <span>What the Kit puts down</span>
+        <select id="kit-choice"></select>
+      </label>
+    </aside>
+
+    <div class="mb-hud" id="hud" role="status"></div>
+
+    <div class="mb-dock pane" id="dock">
+      <div class="mb-dock__sky">
+        <div class="mb-stops" id="stops" role="group" aria-label="Jump to"></div>
+        <button class="mb-play" id="play" type="button" aria-label="Let the day go on" title="Let the day go on">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.4 5v10M12.6 5v10"/></svg>
+        </button>
+        <input id="hour" type="range" min="0" max="24" step="0.05" value="8.5" aria-label="Hour" />
+        <output id="hour-out">08:30</output>
+        <div class="mb-weather" id="weather" role="group" aria-label="Weather"></div>
+      </div>
+      <div class="mb-dock__main">
+        <div class="mb-pop-anchor">
+          <button class="mb-palette" id="palette-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="mb-swatches" id="palette-swatch"></span>
+            <span id="palette-name">Waste Sands</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 8 3 3 3-3"/></svg>
+          </button>
+          <div class="mb-palette-pop pane" id="palette-pop" hidden></div>
+        </div>
+        <span class="mb-sep"></span>
+        <button class="mb-icon" id="undo" type="button" title="Undo · ⌘Z" aria-label="Undo">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 6 4 9.5 7.5 13M4.5 9.5h7a4 4 0 0 1 0 8H9"/></svg>
+        </button>
+        <button class="mb-icon" id="redo" type="button" title="Redo · ⇧⌘Z" aria-label="Redo">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 6 16 9.5 12.5 13M15.5 9.5h-7a4 4 0 0 0 0 8H11"/></svg>
+        </button>
+        <button class="mb-icon" id="history-btn" type="button" title="History · Y" aria-label="History" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.5v4.5l3 2M3.6 10a6.4 6.4 0 1 0 1.9-4.6M3.5 3.5v2.8h2.8"/></svg>
+        </button>
+        <span class="mb-sep"></span>
+        <span class="mb-counts" id="counts">0 places · 0 roads</span>
+        <button class="mb-text" id="open" type="button" title="Open a saved patch">Open</button>
+        <button class="mb-text" id="export" type="button" title="Save a copy of the land">Export</button>
+        <button class="mb-text" id="bare" type="button" title="Clear this patch but keep the land">Bare board</button>
+        <button class="mb-text" id="new-land" type="button" title="Grow another patch">New land</button>
+      </div>
+    </div>
+
+    <section class="mb-history pane" id="history-panel" role="dialog" aria-label="History" hidden>
+      <header>
+        <div><b>History</b><span id="history-aside"></span></div>
+        <button id="history-close" type="button" aria-label="Close history">×</button>
+      </header>
+      <ol id="history-list"></ol>
+      <p class="mb-history__empty" id="history-empty">What you draw and build shows here.</p>
+    </section>
+
+    <section class="mb-measure pane" id="measure" hidden>
+      <header><b>Measure</b><span>N ↑ · 200 × 200</span></header>
+      <div class="mb-measure__row"><span>Cursor</span><b id="measure-cursor">move over the land</b></div>
+      <div class="mb-measure__row"><span>Height</span><b id="measure-height">—</b></div>
+      <p>Press M or Esc to put the instruments away.</p>
+    </section>
+
+    <p class="mb-photo-caption" id="photo-caption">Photo mode · Esc brings everything back</p>
+
+    <p class="mb-credit">after <a href="https://karimbeyrouti.github.io/codevember/26/25/" target="_blank" rel="noreferrer">Karim Beyrouti</a> · <a href="https://karimbeyrouti.github.io/codevember/" target="_blank" rel="noreferrer">original piece</a></p>
+    <div class="mb-toast" id="toast" role="status"></div>
+    <div class="mb-drop" id="drop" aria-hidden="true"><div class="mb-drop__card"><b>Drop to bring the project in</b><span>a patch-of-moebius .json</span></div></div>
+
+    <input id="open-file" class="mb-open-file" type="file" accept=".json,application/json" />
+
+  </body>
+</html>

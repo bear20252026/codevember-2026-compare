@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1020'/%3E%3Cpath d='M5 19c5-8 8-2 11-7 3 5 6 2 11 7' fill='%23d9d4e8'/%3E%3Ccircle cx='21' cy='14' r='2.4' fill='%23ff9d78'/%3E%3C/svg%3E" />
+  <title>Homing — Codevember 2026, Day 17</title>
+  <meta name="description" content="A readable reconstruction of Karim Beyrouti's Codevember 2026 Day 17, Homing." />
+  <script type="module" crossorigin src="./assets/index-IR_o3JqU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BL227wKB.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="A pigeon over rolling grass hills"></canvas>
+
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="brand-copy">
+      <span class="brand-name">CODEVEMBER</span>
+      <span class="brand-day">DAY 17</span>
+      <h1>Homing</h1>
+    </div>
+    <nav class="pager" aria-label="Pieces">
+      <a href="https://karimbeyrouti.github.io/codevember/26/16/" target="_blank" rel="noopener" aria-label="Previous piece">‹</a>
+      <a href="https://karimbeyrouti.github.io/codevember/26/18/" target="_blank" rel="noopener" aria-label="Next piece">›</a>
+    </nav>
+    <div class="top-actions">
+      <button id="help-open" class="round-button" type="button" aria-label="How to be a pigeon">?</button>
+      <button id="fullscreen" class="round-button" type="button" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4Zm10 0h6v6h-2V6h-4V4ZM4 14h2v4h4v2H4v-6Zm14 0h2v6h-6v-2h4v-4Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="loader" class="loader"><span>Raising the clouds</span><i></i><i></i><i></i></div>
+
+  <section id="coach" class="coach" aria-label="How to be a pigeon">
+    <div class="coach-head"><span>HOW TO BE A PIGEON</span></div>
+    <ol class="coach-panels">
+      <li>
+        <b class="shout">Hold!</b>
+        <span class="keys"><kbd>SPACE</kbd><i>or</i><span class="mouse" aria-hidden="true"><svg viewBox="0 0 22 32"><rect x="1.5" y="1.5" width="19" height="29" rx="9.5"/><path class="lit" d="M11 2.2A8.8 8.8 0 0 0 2.2 11v3H11Z"/><path d="M11 2v12M2 14h18"/></svg></span></span>
+        <span class="says">Fold your wings and dive</span>
+      </li>
+      <li>
+        <b class="shout">Let go!</b>
+        <span class="keys"><span class="swoop" aria-hidden="true"><svg viewBox="0 0 56 32"><path d="M3 5C10 30 30 34 49 8"/><path d="M40 7.5 49.5 7 50 17"/></svg></span></span>
+        <span class="says">Ride up the far side and get flung</span>
+      </li>
+      <li>
+        <b class="shout">Steer</b>
+        <span class="keys"><kbd>←</kbd><kbd>→</kbd></span>
+        <span class="says">Arrows or the pointer</span>
+      </li>
+    </ol>
+    <ul class="coach-tips">
+      <li><span class="tip-icon sun"></span><span><em>3</em> swoops in a row: the day moves on</span></li>
+      <li><span class="tip-icon sheep"></span><span>Sheep are springy. <em>Boing!</em></span></li>
+      <li><span class="tip-icon kite"></span><span>Kites wheel where the air rises</span></li>
+      <li><span class="tip-icon rocket"></span><span><em>5</em> in a row: off the planet!</span></li>
+    </ul>
+    <p class="space-tip"><span class="orbit-icon"></span><span><b>In space:</b> hold to swing round the nearest world, let go to fling off it, or keep holding to land on it; out among the stars, hold round one to go in</span></p>
+    <p id="auto-progress" class="auto-progress"><b>Hands off?</b><span>The auto pigeon takes over in</span><span class="auto-bar"><i></i></span></p>
+  </section>
+
+  <div id="space-status" class="space-status" hidden>
+    <span id="space-mode-label">THE LOCAL SYSTEM</span>
+    <span id="space-hint">hold a world to swing · let go to fling · hold to land</span>
+  </div>
+
+  <div id="auto-badge" class="auto-badge" hidden><b>Auto pigeon</b><span>Flying itself. Click or press a key to take over</span></div>
+  <div id="words" class="words" aria-live="polite"></div>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+
+  <footer id="dock" class="dock">
+    <dl class="figures">
+      <div><dt>Height</dt><dd id="height">…</dd></div>
+      <div><dt>Speed</dt><dd id="speed">…</dd></div>
+      <div class="best"><dt>Highest</dt><dd id="highest">…</dd></div>
+      <div id="slings-fig" class="slings" hidden><dt>Most slings</dt><dd id="slings">0</dd></div>
+    </dl>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <div class="day">
+      <ol id="time-list" aria-label="Time of day">
+        <li data-time="0" title="Dawn"><svg viewBox="-14 -14 28 28"><path class="fill" d="M-5-9v-3M-5 8v3M-13 0h3M4 0h3M-11-6l2 2M7 4l2 2M-11 6l2-2M7-4l2-2"/><path d="M-7 3a7 7 0 0 1 14 0H-7Z"/></svg></li>
+        <li data-time="1" title="Day"><svg viewBox="-14 -14 28 28"><circle class="fill" r="5"/><path d="M0-9v-2M0 9v2M-9 0h-2M9 0h2M-7-7l1.5 1.5M5.5 5.5 1.5 1.5M-7 7l1.5-1.5M5.5-5.5 1.5-1.5"/></svg></li>
+        <li data-time="2" title="Dusk"><svg viewBox="-14 -14 28 28"><path class="fill" d="M-6 3a6 6 0 0 1 12 0Z"/><path d="M-10 3h20M0-4v-3M-6-2l-2-2M6-2l2-2"/></svg></li>
+        <li data-time="3" title="Night"><svg viewBox="-14 -14 28 28"><path class="fill" d="M3.5-7.5A8 8 0 1 0 7 4 6.5 6.5 0 0 1 3.5-7.5Z"/><path d="M7-8l.9 2 2 .9-2 .9L7-2.2l-.9-2-2-.9 2-.9Z"/></svg></li>
+      </ol>
+      <span id="time-name" class="now">DAWN</span>
+    </div>
+  </footer>
+
+  <section id="help" class="help" hidden>
+    <div class="help-card">
+      <button id="help-close" class="help-close" aria-label="Close">×</button>
+      <span class="eyebrow">DAY 17 · FIELD NOTES</span>
+      <h2>How to be a pigeon</h2>
+      <p>Hold <kbd>Space</kbd> or the mouse to fold your wings and dive. Let go as the ground rises and the far side throws you up. Steer with <kbd>←</kbd> / <kbd>→</kbd> or by pointing.</p>
+      <p>Every third swoop in a row moves the day on. Five in a row takes you off the planet. In space, hold near a world to swing around it, release to sling away, or keep holding to land and make it home.</p>
+      <p class="help-small">A readable reconstruction of Karim Beyrouti's <em>Homing</em> (Codevember 2026, Day 17). The model, meadow and flight are rebuilt with three.js. <kbd>R</kbd> resets the meadow. <kbd>H</kbd> toggles this card.</p>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+
+</body>
+</html>

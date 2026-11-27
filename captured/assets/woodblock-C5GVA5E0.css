@@ -1,0 +1,418 @@
+.wb-print {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none
+}
+
+.wb-cartouche {
+    position: absolute;
+    right: max(18px, 3vw);
+    bottom: max(84px, 9vh);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: min(320px, 70vw);
+    padding: 10px 14px 11px;
+    background: #f6eed6;
+    color: #1c1b22;
+    border: 1.5px solid #1c1b22;
+    outline: 1px solid #1c1b22;
+    outline-offset: 3px;
+    font-family: Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity .6s ease, transform .6s ease, visibility 0s linear .6s
+}
+
+.wb-cartouche.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s
+}
+
+.wb-cartouche__series {
+    font-size: 10.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .75
+}
+
+.wb-cartouche__title {
+    font-size: 19px;
+    line-height: 1.15
+}
+
+.wb-cartouche__note {
+    font-size: 12.5px;
+    line-height: 1.3;
+    opacity: .8
+}
+
+.wb-seal {
+    position: absolute;
+    left: max(22px, 3.2vw);
+    bottom: max(92px, 13vh);
+    width: 30px;
+    height: 39px;
+    fill: #c8372d;
+    stroke: #f6eed6;
+    stroke-width: 2.2;
+    stroke-linecap: square;
+    opacity: .9
+}
+
+.wb-seal rect {
+    stroke: none
+}
+
+.wb-swatches {
+    display: flex;
+    gap: 1px
+}
+
+.wb-swatch.ctl--icon {
+    width: 30px
+}
+
+.wb-swatch svg {
+    width: 20px;
+    height: 20px
+}
+
+@media (max-width: 640px) {
+    .wb-cartouche {
+        bottom: 76px;
+        padding: 8px 11px 9px
+    }
+
+    .wb-cartouche__title {
+        font-size: 16px
+    }
+
+    .wb-seal {
+        display: none
+    }
+}
+
+html.wb-theme {
+    --wb-paper: #f6edd3;
+    --wb-ink: #1c1b22;
+    --wb-indigo: #0d1645;
+    --wb-seal: #c8372d;
+    --wb-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.26 0 0 0 0 0.18 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+
+html.wb-theme .demo,
+html.wb-theme .panel,
+html.wb-theme .panel-gear {
+    --ink: var(--wb-ink);
+    --ink-2: color-mix(in srgb, var(--wb-ink) 82%, transparent);
+    --ink-3: color-mix(in srgb, var(--wb-ink) 60%, transparent);
+    --pane: color-mix(in srgb, var(--wb-paper) 96%, transparent);
+    --pane-edge: color-mix(in srgb, var(--wb-ink) 80%, transparent);
+    --pane-blur: none;
+    --line: color-mix(in srgb, var(--wb-ink) 24%, transparent);
+    --well: color-mix(in srgb, var(--wb-ink) 7%, transparent);
+    --hover: color-mix(in srgb, var(--wb-ink) 10%, transparent);
+    --on: var(--wb-indigo);
+    --on-ink: var(--wb-paper);
+    --accent: var(--wb-seal);
+    --panel-accent: var(--wb-indigo);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    color-scheme: light
+}
+
+html.wb-theme .demo .pane {
+    border-radius: 3px;
+    border: 1px solid var(--pane-edge);
+    outline: 1px solid color-mix(in srgb, var(--wb-ink) 45%, transparent);
+    outline-offset: 3px;
+    background: var(--wb-grain), var(--pane);
+    box-shadow: 0 10px 26px #140e0638
+}
+
+html.wb-theme .demo .ctl {
+    border-radius: 2px
+}
+
+html.wb-theme .demo .ctl--solid {
+    box-shadow: inset 0 0 0 1px var(--pane-edge);
+    background: transparent
+}
+
+html.wb-theme .demo .ctl.is-on {
+    color: var(--wb-paper);
+    background: var(--wb-indigo)
+}
+
+html.wb-theme .demo .ctl.is-held,
+html.wb-theme .demo .ctl--solid.is-held {
+    color: var(--wb-paper);
+    background: var(--wb-seal);
+    box-shadow: none
+}
+
+html.wb-theme .demo .wb-swatch.is-on {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--wb-indigo)
+}
+
+html.wb-theme .demo .demo__name {
+    font-weight: 400;
+    letter-spacing: .005em
+}
+
+html.wb-theme .demo .demo__day {
+    color: var(--wb-seal)
+}
+
+@media (hover: hover) {
+    html.wb-theme .demo [data-tip]:after {
+        border-radius: 2px;
+        border: 1px solid var(--pane-edge);
+        background: var(--wb-paper);
+        color: var(--wb-ink);
+        box-shadow: 0 4px 12px #140e062e
+    }
+}
+
+html.wb-theme .demo .coach__more h3 {
+    font-family: var(--serif);
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: .16em;
+    color: var(--wb-seal)
+}
+
+html.wb-theme .demo .coach__more h4 {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 600
+}
+
+html.wb-theme .demo .coach__foot {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--wb-ink)
+}
+
+html.wb-theme .demo .coach kbd {
+    border-radius: 2px;
+    border: 1px solid var(--pane-edge);
+    background: var(--wb-paper);
+    box-shadow: 0 1px 0 var(--pane-edge);
+    color: var(--wb-ink)
+}
+
+html.wb-theme .demo .coach__more a {
+    color: var(--wb-indigo)
+}
+
+html.wb-theme .demo .status {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--wb-ink)
+}
+
+html.wb-theme .wb-cartouche {
+    background: var(--wb-grain), var(--wb-paper);
+    color: var(--wb-ink);
+    border-color: var(--wb-ink);
+    outline-color: var(--wb-ink)
+}
+
+html.wb-theme .wb-seal {
+    fill: var(--wb-seal);
+    stroke: var(--wb-paper)
+}
+
+html.wb-theme .panel,
+html.wb-theme .panel-gear {
+    --p-bg: color-mix(in srgb, var(--wb-paper) 97%, transparent);
+    --p-bg-wide: var(--p-bg);
+    --p-solid: var(--wb-paper);
+    --p-edge: color-mix(in srgb, var(--wb-ink) 80%, transparent);
+    --p-blur: none;
+    --p-shadow: 0 10px 26px rgba(20, 14, 6, .22);
+    --p-gear-bg: var(--wb-paper);
+    --p-text: var(--wb-ink);
+    --p-text-2: color-mix(in srgb, var(--wb-ink) 78%, transparent);
+    --p-text-3: color-mix(in srgb, var(--wb-ink) 55%, transparent);
+    --p-hi: var(--wb-ink);
+    --p-heading: color-mix(in srgb, var(--wb-ink) 72%, transparent);
+    --p-heading-open: var(--wb-ink);
+    --p-accent: var(--wb-indigo);
+    --p-accent-ink: var(--wb-indigo);
+    --p-knob: var(--wb-indigo);
+    --p-star: var(--wb-seal);
+    --p-warn: var(--wb-seal);
+    --p-inset: color-mix(in srgb, var(--wb-ink) 6%, transparent);
+    --p-r-lg: 3px;
+    --p-r-md: 2px;
+    --p-r-sm: 2px;
+    --p-gap: 18px;
+    --tp-container-background-color-hover: color-mix(in srgb, var(--wb-ink) 4%, transparent);
+    --tp-monitor-background-color: color-mix(in srgb, var(--wb-ink) 6%, transparent)
+}
+
+html.wb-theme .panel .panel__sheet,
+html.wb-theme .panel[data-state] .panel__sheet {
+    border-radius: 3px;
+    border: 1px solid var(--p-edge);
+    outline: 1px solid color-mix(in srgb, var(--wb-ink) 45%, transparent);
+    outline-offset: 3px;
+    background: var(--wb-grain), var(--p-bg);
+    box-shadow: var(--p-shadow)
+}
+
+html.wb-theme :is(.panel, .panel-gear) :is(.panel__search, .panel__search kbd, .panel__icon, .panel__tabs, .panel__tab, .panel__views, .panel__view, .panel__chip, .panel__action, .panel__fps, .panel-side__pick, .tp-fldv_b) {
+    border-radius: 2px
+}
+
+html.wb-theme .panel {
+    --tp-blade-border-radius: 2px
+}
+
+html.wb-theme .panel__tab[aria-selected=true],
+html.wb-theme .panel__view[aria-checked=true] {
+    color: var(--wb-paper) !important;
+    background: var(--wb-indigo)
+}
+
+html.wb-theme .panel-gear {
+    border-radius: 3px;
+    border: 1px solid var(--p-edge);
+    outline: 1px solid color-mix(in srgb, var(--wb-ink) 45%, transparent);
+    outline-offset: 3px;
+    background: var(--wb-grain), var(--wb-paper);
+    box-shadow: var(--p-shadow);
+    color: var(--wb-ink)
+}
+
+html.wb-theme .panel__tab.has-changes:after,
+html.wb-theme .panel__dot {
+    background: var(--wb-seal)
+}
+
+html.wb-theme body,
+html.wb-theme .demo {
+    background: var(--wb-grain), var(--wb-paper)
+}
+
+html.wb-theme .demo .demo__stage {
+    transition: opacity 1.4s ease
+}
+
+html.wb-theme:not(.wb-ready) .demo .demo__stage {
+    opacity: 0
+}
+
+.wb-sheet {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: var(--wb-grain), var(--wb-paper);
+    pointer-events: none;
+    transition: opacity 1.4s ease, visibility 0s linear 1.4s
+}
+
+.wb-sheet.is-gone {
+    opacity: 0;
+    visibility: hidden
+}
+
+.wb-sheet__view {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%
+}
+
+.wb-sheet__stop--indigo {
+    stop-color: var(--wb-indigo)
+}
+
+.wb-sheet__stop--indigo-soft {
+    stop-color: var(--wb-indigo);
+    stop-opacity: .35
+}
+
+.wb-sheet__stop--clear {
+    stop-color: var(--wb-indigo);
+    stop-opacity: 0
+}
+
+.wb-sheet__stop--mist {
+    stop-color: var(--wb-mist-edge)
+}
+
+.wb-sheet__stop--paper {
+    stop-color: var(--wb-paper)
+}
+
+.wb-sheet__sky {
+    fill: url(#wb-sheet-sky)
+}
+
+.wb-sheet__peak {
+    fill: var(--wb-peak);
+    stroke: var(--wb-ink);
+    stroke-width: 1.6;
+    stroke-linejoin: round
+}
+
+.wb-sheet__snow {
+    fill: var(--wb-snow);
+    stroke: var(--wb-ink);
+    stroke-width: 1.3;
+    stroke-linejoin: round
+}
+
+.wb-sheet__mist {
+    fill: url(#wb-sheet-mist);
+    stroke: var(--wb-ink);
+    stroke-width: 1.4
+}
+
+.wb-sheet__title {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 26px 15px;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid var(--wb-ink);
+    outline: 1px solid var(--wb-ink);
+    outline-offset: 4px;
+    background: var(--wb-grain), var(--wb-paper);
+    color: var(--wb-ink);
+    font-family: Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif;
+    text-align: center;
+    white-space: nowrap
+}
+
+.wb-sheet__series {
+    font-size: clamp(22px, 3.4vw, 40px);
+    line-height: 1.05
+}
+
+.wb-sheet__name {
+    font-size: clamp(13px, 1.4vw, 17px);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .8
+}
